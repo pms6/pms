@@ -48,12 +48,12 @@ const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-// The filter reaches back six years, newest first. The backend offers the same
+// The filter offers next year and reaches back five years, newest first. The backend offers the same
 // span in `availableYears`; this is the fallback before the first response.
-const YEAR_SPAN = 6;
+const YEAR_SPAN = 7; // next year + this year + five back
 const yearOptions = () => {
   const now = new Date().getFullYear();
-  return Array.from({ length: YEAR_SPAN }, (_, i) => now - i);
+  return Array.from({ length: YEAR_SPAN }, (_, i) => now + 1 - i);
 };
 
 const money = (n) =>

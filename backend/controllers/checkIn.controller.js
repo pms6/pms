@@ -304,7 +304,8 @@ export const getMonthlyCheckIns = async (req, res) => {
     return res.status(200).json({
       success: true,
       year,
-      availableYears: Array.from({ length: 6 }, (_, i) => thisYear - i),
+      // Next year too, so contracts and check-outs running into January show.
+      availableYears: Array.from({ length: 7 }, (_, i) => thisYear + 1 - i),
       count: rows.length,
       rent: months.reduce((s, m) => s + m.rent, 0),
       deposit: months.reduce((s, m) => s + m.deposit, 0),

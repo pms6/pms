@@ -29,8 +29,8 @@ const pickPayload = (body) => {
   return payload;
 };
 
-// How far back the year filter reaches. The frontend offers the same span.
-const YEAR_SPAN = 6;
+// The year filter offers next year, this year and five back. The frontend offers the same span.
+const YEAR_SPAN = 7;
 
 const currentYear = () => new Date().getFullYear();
 
@@ -189,7 +189,7 @@ export const getMonthlyExpenses = async (req, res) => {
       success: true,
       year,
       // The years the filter should offer, newest first.
-      availableYears: Array.from({ length: YEAR_SPAN }, (_, i) => currentYear() - i),
+      availableYears: Array.from({ length: YEAR_SPAN }, (_, i) => currentYear() + 1 - i),
       total,
       count: expenses.length,
       months,

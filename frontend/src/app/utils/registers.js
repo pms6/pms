@@ -86,10 +86,10 @@ export const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-/** The six years the year filters offer, newest first. Matches the backend. */
+/** Next year, this year and five back, newest first. Matches the backend. */
 export const yearOptions = () => {
   const now = new Date().getFullYear();
-  return Array.from({ length: 6 }, (_, i) => now - i);
+  return Array.from({ length: 7 }, (_, i) => now + 1 - i);
 };
 
 // ---------------------------------------------------------------------------

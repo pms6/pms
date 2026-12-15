@@ -17,7 +17,7 @@ const money = (n) =>
 
 const yearOptions = () => {
   const now = new Date().getFullYear();
-  return Array.from({ length: 6 }, (_, i) => now - i);
+  return Array.from({ length: 7 }, (_, i) => now + 1 - i);
 };
 
 function Kpi({ icon: Icon, label, value, sub, tone = "light" }) {
